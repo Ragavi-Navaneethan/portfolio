@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a1a; --ink-muted: #555; --ink-light: #888;
+    --surface: #f9f8f5; --surface-alt: #f2f0ea; --border: rgba(0,0,0,0.1);
+    --accent: #1a3a5c; --accent2: #2e6da4;
+    --teal: #0f6e56; --teal-lt: #e1f5ee;
+    --blue-lt: #e6f1fb; --amber: #854f0b; --amber-lt: #faeeda;
+    --rule: 1px solid rgba(0,0,0,0.15);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.65; max-width: 860px; margin: 0 auto; padding: 0; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-bottom: var(--rule); background: var(--surface); position: sticky; top: 0; z-index: 100; }
+  nav .logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+  nav ul { list-style: none; display: flex; gap: 1.75rem; }
+  nav a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  nav a:hover { color: var(--accent); }
+  .hero { padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; border-bottom: var(--rule); }
+  .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 1rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 0.5rem; }
+  .hero h1 em { font-style: italic; color: var(--accent2); }
+  .hero-degree { font-size: 13px; font-weight: 500; color: var(--ink-light); letter-spacing: 0.05em; margin-bottom: 1.25rem; }
+  .hero-sub { font-size: 1rem; color: var(--ink-muted); max-width: 480px; line-height: 1.7; margin-bottom: 1.75rem; }
+  .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn { padding: 0.6rem 1.4rem; font-size: 13px; font-weight: 500; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s; letter-spacing: 0.02em; }
+  .btn-primary { background: var(--accent); color: #fff; border: 1.5px solid var(--accent); }
+  .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
+  .btn-outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn-outline:hover { background: var(--blue-lt); }
+  .hero-avatar-col { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .avatar-circle { width: 90px; height: 90px; border-radius: 50%; background: var(--blue-lt); border: 2.5px solid #b5d4f4; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: #185fa5; letter-spacing: 0.02em; }
+  .status-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-lt); color: var(--teal); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.04em; white-space: nowrap; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: var(--rule); }
+  .stat-cell { padding: 1.75rem 2rem; border-right: var(--rule); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--ink-light); letter-spacing: 0.05em; text-transform: uppercase; }
+  section { padding: 3.5rem 2rem; border-bottom: var(--rule); }
+  .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+  .section-eyebrow::after { content: ''; display: inline-block; height: 1px; width: 36px; background: var(--border); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--ink); margin-bottom: 2rem; line-height: 1.2; }
+  .about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: start; }
+  .about-body p { color: var(--ink-muted); margin-bottom: 1rem; font-size: 15px; }
+  .about-side { background: var(--surface-alt); border-radius: 6px; padding: 1.5rem; border: var(--rule); }
+  .about-side h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 1rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 4px 10px; border-radius: 3px; font-weight: 500; border: 1px solid; }
+  .tag-blue { background: var(--blue-lt); color: #185fa5; border-color: #b5d4f4; }
+  .tag-teal { background: var(--teal-lt); color: var(--teal); border-color: #9fe1cb; }
+  .tag-amber { background: var(--amber-lt); color: var(--amber); border-color: #fac775; }
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .skill-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+  .skill-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; }
+  .skill-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .icon-blue { background: var(--blue-lt); color: #185fa5; }
+  .icon-teal { background: var(--teal-lt); color: var(--teal); }
+  .icon-amber { background: var(--amber-lt); color: var(--amber); }
+  .icon-green { background: #eaf3de; color: #3b6d11; }
+  .skill-card h3 { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .skill-card p { font-size: 13px; color: var(--ink-light); margin-top: 2px; }
+  .skill-bar-row { margin-bottom: 10px; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 5px; }
+  .skill-bar-track { height: 5px; background: var(--surface-alt); border-radius: 3px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 3px; background: var(--accent2); }
+  .fill-teal { background: var(--teal); }
+  .fill-amber { background: #ba7517; }
+  .fill-green { background: #3b6d11; }
+  .projects-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .project-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.75rem; display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: start; transition: border-color 0.2s; }
+  .project-card:hover { border-color: var(--accent2); }
+  .project-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--surface-alt); line-height: 1; min-width: 32px; margin-top: 2px; -webkit-text-stroke: 1.5px var(--border); }
+  .project-content h3 { font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+  .project-content p { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 10px; line-height: 1.6; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .project-badge { font-size: 11px; padding: 3px 8px; border-radius: 3px; font-weight: 500; background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+  .project-arrow { font-size: 18px; color: var(--ink-light); margin-top: 2px; }
+  .paths-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .path-card { border-radius: 8px; padding: 2rem; border: 1px solid; }
+  .path-card.data { background: var(--blue-lt); border-color: #b5d4f4; }
+  .path-card.testing { background: var(--teal-lt); border-color: #9fe1cb; }
+  .path-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .path-card.data h3 { color: #185fa5; }
+  .path-card.testing h3 { color: var(--teal); }
+  .path-card p { font-size: 13px; color: var(--ink-muted); margin-bottom: 1rem; }
+  .path-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .path-list li { font-size: 13px; display: flex; align-items: center; gap: 7px; }
+  .path-list li i { font-size: 15px; }
+  .path-card.data .path-list li i { color: #185fa5; }
+  .path-card.testing .path-list li i { color: var(--teal); }
+  .path-label { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 600; letter-spacing: 0.05em; margin-left: auto; }
+  .label-have { background: #0f6e5620; color: #0f6e56; }
+  .label-next { background: #185fa520; color: #185fa5; }
+  .timeline { border-left: 2px solid var(--border); margin-left: 12px; padding-left: 2rem; display: flex; flex-direction: column; gap: 2rem; }
+  .tl-item { position: relative; }
+  .tl-dot { position: absolute; left: -2.6rem; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); }
+  .tl-date { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-light); text-transform: uppercase; margin-bottom: 4px; }
+  .tl-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-sub { font-size: 13px; color: var(--ink-light); margin-bottom: 8px; }
+  .tl-desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.65; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .contact-left p { color: var(--ink-muted); font-size: 15px; margin-bottom: 1.5rem; line-height: 1.7; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
+  .contact-link i { font-size: 18px; color: var(--accent2); }
+  .contact-link:hover { color: var(--accent); }
+  .contact-right { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; }
+  .contact-right h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 1rem; }
+  .contact-right label { display: block; font-size: 12px; color: var(--ink-light); margin-bottom: 4px; margin-top: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .contact-right input, .contact-right textarea { width: 100%; border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; font-size: 14px; font-family: 'Inter', sans-serif; background: var(--surface); color: var(--ink); outline: none; resize: none; transition: border-color 0.2s; }
+  .contact-right input:focus, .contact-right textarea:focus { border-color: var(--accent2); }
+  footer { padding: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink-light); }
+  footer a { color: var(--ink-light); text-decoration: none; }
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-avatar-col { align-items: flex-start; flex-direction: row; }
+    .about-grid, .skills-grid, .paths-grid, .contact-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .stat-cell { border-right: none; border-bottom: var(--rule); }
+    .project-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">Sri Pushpa Ragavi</span>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <div>
+    <p class="hero-eyebrow">Final Year · BE Computer Science & Engineering</p>
+    <h1>Sri Pushpa<br/><em>Ragavi N.</em></h1>
+    <p class="hero-degree">B.E. (CSE) · Coimbatore, Tamil Nadu</p>
+    <p class="hero-sub">A data-driven engineer with a passion for software quality — turning raw datasets into insight and code into reliable products.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects"><i class="ti ti-folder" aria-hidden="true"></i> View Projects</a>
+      <a class="btn btn-outline" href="#contact"><i class="ti ti-mail" aria-hidden="true"></i> Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-avatar-col">
+    <div class="avatar-circle">SPR</div>
+    <span class="status-pill"><span class="status-dot"></span>Open to Opportunities</span>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-cell"><div class="stat-number">5+</div><div class="stat-label">Projects Built</div></div>
+  <div class="stat-cell"><div class="stat-number">3</div><div class="stat-label">Tech Domains</div></div>
+  <div class="stat-cell"><div class="stat-number">2</div><div class="stat-label">Seminars Presented</div></div>
+  <div class="stat-cell"><div class="stat-number">4+</div><div class="stat-label">Languages Known</div></div>
+</div>
+
+<section id="about">
+  <p class="section-eyebrow">Background</p>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I'm Sri Pushpa Ragavi N, a final-year B.E. (CSE) student with hands-on experience across data analytics, software testing, and full-stack fundamentals. My work sits at the intersection of <strong>analytical thinking</strong> and <strong>quality-first development</strong>.</p>
+      <p>I've built data visualization dashboards in Power BI, written SQL-driven analyses, worked with Excel for data reporting, and explored regression modeling — while simultaneously diving into SDLC models, test case design, and software quality concepts.</p>
+      <p>Beyond code, I've presented technical seminars at <strong>Karpagam Institute of Technology</strong> and <strong>PSG Institute of Technology and Applied Research</strong>, sharpening my ability to communicate complex ideas clearly.</p>
+    </div>
+    <div class="about-side">
+      <h4>Core Languages</h4>
+      <div class="tag-list" style="margin-bottom:1.25rem;">
+        <span class="tag tag-blue">Python</span>
+        <span class="tag tag-blue">Java</span>
+        <span class="tag tag-blue">SQL</span>
+        <span class="tag tag-blue">HTML / CSS</span>
+      </div>
+      <h4>Tools & Platforms</h4>
+      <div class="tag-list" style="margin-bottom:1.25rem;">
+        <span class="tag tag-teal">Power BI</span>
+        <span class="tag tag-teal">Excel</span>
+        <span class="tag tag-teal">Selenium</span>
+      </div>
+      <h4>Domains</h4>
+      <div class="tag-list">
+        <span class="tag tag-amber">Data Analytics</span>
+        <span class="tag tag-amber">Software Testing</span>
+        <span class="tag tag-amber">Database Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-eyebrow">Capabilities</p>
+  <h2 class="section-title">Skills at a glance</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon icon-blue"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+        <div><h3>Data Analytics</h3><p>Visualization & reporting</p></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Power BI</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Excel (Pivot, Formulas)</span><span>78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Python (pandas, numpy)</span><span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon icon-green"><i class="ti ti-database" aria-hidden="true"></i></div>
+        <div><h3>Database & SQL</h3><p>Queries & data management</p></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>SQL Queries & Joins</span><span>82%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-green" style="width:82%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Database Design</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-green" style="width:75%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Stored Procedures</span><span>68%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-green" style="width:68%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon icon-teal"><i class="ti ti-bug" aria-hidden="true"></i></div>
+        <div><h3>Software Testing</h3><p>QA & quality assurance</p></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Manual Testing</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-teal" style="width:75%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Test Case Design</span><span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-teal" style="width:70%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>SDLC / STLC</span><span>80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-teal" style="width:80%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon icon-amber"><i class="ti ti-code" aria-hidden="true"></i></div>
+        <div><h3>Programming</h3><p>Problem solving & logic</p></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Java (Collections, OOP)</span><span>78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-amber" style="width:78%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Python</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-amber" style="width:75%"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>HTML / CSS</span><span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-amber" style="width:70%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-eyebrow">Work</p>
+  <h2 class="section-title">Selected projects</h2>
+  <div class="projects-list">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-content">
+        <h3>Sales Performance Dashboard — Power BI</h3>
+        <p>Built an interactive multi-page Power BI dashboard to track KPIs, regional sales trends, and product performance using DAX measures and custom visuals. Enabled stakeholders to drill down from summary to transaction level.</p>
+        <div class="project-tags">
+          <span class="project-badge">Power BI</span><span class="project-badge">DAX</span><span class="project-badge">SQL</span><span class="project-badge">Data Visualization</span>
+        </div>
+      </div>
+      <div class="project-arrow"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-content">
+        <h3>Excel Sales Report & Pivot Analysis</h3>
+        <p>Created a comprehensive Excel workbook with advanced formulas (VLOOKUP, INDEX-MATCH), pivot tables, and dynamic charts to analyze monthly sales data and generate automated KPI summaries for business reporting.</p>
+        <div class="project-tags">
+          <span class="project-badge">Excel</span><span class="project-badge">Pivot Tables</span><span class="project-badge">VLOOKUP</span><span class="project-badge">Data Reporting</span>
+        </div>
+      </div>
+      <div class="project-arrow"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-content">
+        <h3>Regression Analysis Model — Python</h3>
+        <p>Developed a linear and multiple regression model to predict outcomes from a real-world dataset. Applied data cleaning, feature selection, and visualization using pandas, numpy, and matplotlib to communicate findings clearly.</p>
+        <div class="project-tags">
+          <span class="project-badge">Python</span><span class="project-badge">pandas</span><span class="project-badge">numpy</span><span class="project-badge">matplotlib</span>
+        </div>
+      </div>
+      <div class="project-arrow"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-content">
+        <h3>Database Management System — SQL</h3>
+        <p>Designed and implemented a normalized relational database with complex joins, stored procedures, and query optimization. Demonstrated end-to-end data modeling from ER diagrams to production-ready SQL scripts.</p>
+        <div class="project-tags">
+          <span class="project-badge">SQL</span><span class="project-badge">Database Design</span><span class="project-badge">Normalization</span><span class="project-badge">Stored Procedures</span>
+        </div>
+      </div>
+      <div class="project-arrow"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-content">
+        <h3>Automation Problem-Solver — Java</h3>
+        <p>Built a Java-based automation utility leveraging Collections Framework (HashMap, ArrayList, TreeMap) to solve real-world data processing problems efficiently. Focused on time complexity and clean, reusable design patterns.</p>
+        <div class="project-tags">
+          <span class="project-badge">Java</span><span class="project-badge">Collections</span><span class="project-badge">OOP</span><span class="project-badge">Automation</span>
+        </div>
+      </div>
+      <div class="project-arrow"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="paths">
+  <p class="section-eyebrow">Career Direction</p>
+  <h2 class="section-title">Two paths, one goal</h2>
+  <div class="paths-grid">
+    <div class="path-card data">
+      <h3><i class="ti ti-chart-dots" aria-hidden="true" style="margin-right:6px"></i>Data Analyst Path</h3>
+      <p>Strong foundation already in place — deepening analytics breadth and business reporting skills.</p>
+      <ul class="path-list">
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Power BI & Dashboards<span class="path-label label-have">Have</span></li>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>SQL & Database Design<span class="path-label label-have">Have</span></li>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Excel (Pivot, Formulas)<span class="path-label label-have">Have</span></li>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Regression & Statistics<span class="path-label label-have">Have</span></li>
+        <li><i class="ti ti-clock" aria-hidden="true"></i>KPI Reporting<span class="path-label label-next">Next</span></li>
+        <li><i class="ti ti-clock" aria-hidden="true"></i>Tableau<span class="path-label label-next">Next</span></li>
+      </ul>
+    </div>
+    <div class="path-card testing">
+      <h3><i class="ti ti-shield-check" aria-hidden="true" style="margin-right:6px"></i>Software Testing Path</h3>
+      <p>Actively building QA knowledge — from theory to hands-on tools and automation frameworks.</p>
+      <ul class="path-list">
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>SDLC / STLC Concepts<span class="path-label label-have">Have</span></li>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Testing Models<span class="path-label label-have">Have</span></li>
+        <li><i class="ti ti-circle-check" aria-hidden="true"></i>Manual Testing Basics<span class="path-label label-have">Have</span></li>
+        <li><i class="ti ti-clock" aria-hidden="true"></i>Bug Reporting<span class="path-label label-next">Next</span></li>
+        <li><i class="ti ti-clock" aria-hidden="true"></i>API Testing<span class="path-label label-next">Next</span></li>
+        <li><i class="ti ti-clock" aria-hidden="true"></i>Selenium Automation<span class="path-label label-next">Next</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="section-eyebrow">Experience</p>
+  <h2 class="section-title">Highlights & seminars</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2024 — Present</div>
+      <div class="tl-title">Technical Seminar Speaker</div>
+      <div class="tl-sub">PSG Institute of Technology and Applied Research</div>
+      <div class="tl-desc">Delivered a technical presentation on software development and analytical methods to an audience of peers and faculty. Received positive feedback on clarity, structure, and depth of content.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2023 — 2024</div>
+      <div class="tl-title">Technical Seminar Speaker</div>
+      <div class="tl-sub">Karpagam Institute of Technology</div>
+      <div class="tl-desc">Conducted a seminar covering real-world applications of data analytics and programming. Built confidence in presenting complex technical topics to diverse audiences.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Ongoing</div>
+      <div class="tl-title">B.E. (CSE) — Final Year</div>
+      <div class="tl-sub">Consistently solving coding problems, aptitude challenges, and real-world project scenarios</div>
+      <div class="tl-desc">Core coursework in data structures, databases, and software engineering. Parallel self-study in Power BI, Excel, SQL, and testing frameworks to bridge academics with industry readiness.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-eyebrow">Let's connect</p>
+  <h2 class="section-title">Get in touch</h2>
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p>I'm actively looking for opportunities in <strong>Data Analytics</strong> and <strong>Software Testing / QA</strong>. If you're hiring or collaborating, I'd love to connect.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:ragavinavaneethan2705@gmail.com">
+          <i class="ti ti-mail" aria-hidden="true"></i> ragavinavaneethan2705@gmail.com
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/sri-puspha-ragavi" target="_blank">
+          <i class="ti ti-brand-linkedin" aria-hidden="true"></i> linkedin.com/in/sri-puspha-ragavi
+        </a>
+        <a class="contact-link" href="https://github.com/Ragavi-Navaneethan" target="_blank">
+          <i class="ti ti-brand-github" aria-hidden="true"></i> github.com/Ragavi-Navaneethan
+        </a>
+        <a class="contact-link" href="#">
+          <i class="ti ti-map-pin" aria-hidden="true"></i> Coimbatore, Tamil Nadu
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h4>Send a quick message</h4>
+      <label>Your name</label>
+      <input type="text" placeholder="Recruiter name" />
+      <label>Email</label>
+      <input type="email" placeholder="recruiter@company.com" />
+      <label>Message</label>
+      <textarea rows="4" placeholder="Hi Ragavi, I came across your portfolio..."></textarea>
+      <button class="btn btn-primary" style="width:100%;margin-top:1rem;justify-content:center;" onclick="sendPrompt('The user wants to send a message from the contact form on Ragavi portfolio.')">
+        <i class="ti ti-send" aria-hidden="true"></i> Send Message ↗
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 · Sri Pushpa Ragavi N · B.E. (CSE)</span>
+  <a href="#hero">Back to top ↑</a>
+</footer>
+
+</body>
+</html>
